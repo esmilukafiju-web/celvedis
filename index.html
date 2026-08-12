@@ -1,33 +1,27 @@
-
-<!DOCTYPE html>
-<html lang="lv">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kafijas automāta izvēles ceļvedis | Es Mīlu Kafiju</title>
 <style>
-  :root{
-    --coffee-dark:#3b2417;
-    --coffee:#6f4a30;
-    --coffee-light:#a97c50;
-    --cream:#f8f1e6;
-    --cream-2:#efe3d1;
-    --gold:#c1791f;
-    --gold-dark:#9c5f14;
-    --white:#ffffff;
-    --text:#3b2417;
-    --muted:#8a7461;
-    --radius:14px;
-    --shadow:0 8px 24px rgba(59,36,23,0.12);
+  #ck-coffee-guide{
+    --brand-red:#EF3340;
+    --brand-red-dark:#C41C27;
+    --brand-red-light:#F8BCBC;
+    --brand-red-border:#c4304a;
+    --gold:#F09D20;
+    --navy:#1f3a5f;
+    --navy-light:#eaf0f6;
+    --bg-page:#f2f1ee;
+    --bg-card:#ffffff;
+    --border:#e7e4df;
+    --text:#1e1e1e;
+    --muted:#767676;
+    --radius:12px;
+    --shadow:0 8px 24px rgba(30,20,20,0.08);
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);
+  #ck-coffee-guide, #ck-coffee-guide *{ box-sizing:border-box; }
+  #ck-coffee-guide{
+    font-family:inherit;
+    background:var(--bg-page);
     color:var(--text);
-    min-height:100vh;
     padding:24px 12px 60px;
+    border-radius:var(--radius);
   }
   .ck-wrap{
     max-width:760px;
@@ -41,14 +35,14 @@
     letter-spacing:2px;
     text-transform:uppercase;
     font-size:12px;
-    color:var(--gold-dark);
+    color:var(--brand-red);
     font-weight:700;
     margin-bottom:8px;
   }
   .ck-header h1{
     font-size:28px;
     margin:0 0 6px;
-    color:var(--coffee-dark);
+    color:var(--text);
   }
   .ck-header p{
     margin:0;
@@ -57,24 +51,24 @@
   }
   .ck-progress{
     height:6px;
-    background:var(--cream-2);
+    background:var(--border);
     border-radius:999px;
     overflow:hidden;
     margin:20px 0 32px;
-    border:1px solid #e4d5bd;
+    border:1px solid var(--border);
   }
   .ck-progress-bar{
     height:100%;
     width:0%;
-    background:linear-gradient(90deg,var(--gold) 0%,var(--gold-dark) 100%);
+    background:linear-gradient(90deg,var(--brand-red) 0%,var(--brand-red-dark) 100%);
     transition:width .35s ease;
   }
   .ck-card{
-    background:var(--white);
+    background:var(--bg-card);
     border-radius:var(--radius);
     box-shadow:var(--shadow);
     padding:32px 28px;
-    border:1px solid #eee0ca;
+    border:1px solid var(--border);
   }
   .ck-step{ display:none; }
   .ck-step.active{ display:block; animation:ck-fade .3s ease; }
@@ -82,7 +76,7 @@
 
   .ck-step-label{
     font-size:13px;
-    color:var(--gold-dark);
+    color:var(--brand-red);
     font-weight:700;
     text-transform:uppercase;
     letter-spacing:1px;
@@ -91,7 +85,7 @@
   .ck-question{
     font-size:21px;
     font-weight:700;
-    color:var(--coffee-dark);
+    color:var(--text);
     margin:0 0 22px;
     line-height:1.35;
   }
@@ -104,9 +98,9 @@
     align-items:center;
     gap:14px;
     padding:16px 18px;
-    border:2px solid #e9dcc4;
-    border-radius:12px;
-    background:var(--cream);
+    border:2px solid var(--border);
+    border-radius:10px;
+    background:var(--bg-card);
     cursor:pointer;
     text-align:left;
     font-size:16px;
@@ -116,8 +110,8 @@
     font-family:inherit;
   }
   .ck-option:hover{
-    border-color:var(--gold);
-    background:#fbf3e4;
+    border-color:var(--brand-red);
+    background:var(--brand-red-light);
   }
   .ck-option:active{ transform:scale(0.995); }
   .ck-option .ck-dot{
@@ -125,23 +119,23 @@
     height:20px;
     width:20px;
     border-radius:50%;
-    border:2px solid var(--coffee-light);
+    border:2px solid var(--border);
     position:relative;
   }
   .ck-option.selected{
-    border-color:var(--gold-dark);
-    background:#fdeecd;
+    border-color:var(--brand-red-border);
+    background:var(--brand-red-light);
   }
   .ck-option.selected .ck-dot{
-    border-color:var(--gold-dark);
-    background:var(--gold-dark);
+    border-color:var(--brand-red);
+    background:var(--brand-red);
   }
   .ck-option.selected .ck-dot::after{
     content:"";
     position:absolute;
     inset:4px;
     border-radius:50%;
-    background:var(--white);
+    background:var(--bg-card);
   }
 
   .ck-nav{
@@ -152,7 +146,7 @@
   }
   .ck-btn{
     border:none;
-    border-radius:999px;
+    border-radius:10px;
     padding:12px 26px;
     font-size:15px;
     font-weight:600;
@@ -160,20 +154,20 @@
     font-family:inherit;
   }
   .ck-btn-primary{
-    background:var(--gold-dark);
-    color:var(--white);
+    background:var(--brand-red);
+    color:#fff;
   }
   .ck-btn-primary:disabled{
-    background:#d9c6a5;
+    background:#dcb9c1;
     cursor:not-allowed;
   }
-  .ck-btn-primary:not(:disabled):hover{ background:#7c4a10; }
+  .ck-btn-primary:not(:disabled):hover{ background:var(--brand-red-dark); }
   .ck-btn-ghost{
     background:transparent;
-    color:var(--coffee);
+    color:var(--muted);
     padding:12px 14px;
   }
-  .ck-btn-ghost:hover{ color:var(--gold-dark); }
+  .ck-btn-ghost:hover{ color:var(--brand-red); }
   .ck-btn-ghost:disabled{ visibility:hidden; }
 
   .ck-intro p, .ck-final-note p{
@@ -191,7 +185,7 @@
   .ck-results-title{
     font-size:22px;
     font-weight:700;
-    color:var(--coffee-dark);
+    color:var(--text);
     margin:0 0 4px;
   }
   .ck-results-sub{
@@ -204,26 +198,26 @@
     gap:16px;
   }
   .ck-result{
-    border:2px solid #eee0ca;
-    border-radius:12px;
+    border:2px solid var(--border);
+    border-radius:10px;
     padding:18px 20px;
     display:flex;
     flex-wrap:wrap;
     align-items:center;
     gap:12px 16px;
-    background:var(--cream);
+    background:var(--bg-card);
     position:relative;
   }
   .ck-result.best{
-    border-color:var(--gold-dark);
-    background:#fdf6e6;
+    border-color:var(--brand-red-border);
+    background:var(--brand-red-light);
   }
   .ck-badge{
     position:absolute;
     top:-11px;
     left:16px;
-    background:var(--gold-dark);
-    color:var(--white);
+    background:var(--gold);
+    color:#fff;
     font-size:11px;
     font-weight:700;
     letter-spacing:.5px;
@@ -235,7 +229,7 @@
   .ck-result-name{
     font-weight:700;
     font-size:16.5px;
-    color:var(--coffee-dark);
+    color:var(--text);
     margin:0 0 4px;
   }
   .ck-result-tags{
@@ -245,8 +239,8 @@
     font-size:12.5px;
   }
   .ck-tag{
-    background:var(--cream-2);
-    color:var(--coffee);
+    background:var(--navy-light);
+    color:var(--navy);
     padding:3px 9px;
     border-radius:999px;
     font-weight:600;
@@ -254,37 +248,37 @@
   .ck-result-price{
     font-size:19px;
     font-weight:800;
-    color:var(--gold-dark);
+    color:var(--brand-red);
     min-width:90px;
     text-align:right;
   }
   .ck-result-link{
     display:inline-block;
     text-decoration:none;
-    background:var(--coffee-dark);
-    color:var(--white);
+    background:var(--brand-red);
+    color:#ffffff;
     padding:10px 18px;
-    border-radius:999px;
+    border-radius:10px;
     font-size:14px;
     font-weight:600;
     white-space:nowrap;
   }
-  .ck-result-link:hover{ background:var(--gold-dark); }
+  .ck-result-link:hover{ background:var(--brand-red-dark); }
 
   .ck-restart{
     display:block;
     margin:26px auto 0;
     background:none;
-    border:2px solid var(--coffee);
-    color:var(--coffee);
-    border-radius:999px;
+    border:2px solid var(--border);
+    color:var(--muted);
+    border-radius:10px;
     padding:11px 24px;
     font-size:14px;
     font-weight:600;
     cursor:pointer;
     font-family:inherit;
   }
-  .ck-restart:hover{ border-color:var(--gold-dark); color:var(--gold-dark); }
+  .ck-restart:hover{ border-color:var(--brand-red); color:var(--brand-red); }
 
   .ck-empty{
     text-align:center;
@@ -298,257 +292,52 @@
     .ck-result-price{ text-align:left; }
   }
 </style>
-</head>
-<body>
-
+<div id="ck-coffee-guide">
 <div class="ck-wrap">
-  <div class="ck-header">
-    <div class="ck-eyebrow">Es Mīlu Kafiju</div>
-    <h1>Kafijas automāta izvēles ceļvedis</h1>
-    <p>Atbildi uz dažiem jautājumiem un mēs ieteiksim Tev piemērotākos kafijas automātus</p>
-  </div>
-
-  <div class="ck-progress"><div class="ck-progress-bar" id="ckProgressBar"></div></div>
-
-  <div class="ck-card">
-
-    <div class="ck-step active" data-step="intro">
-      <div class="ck-intro">
-        <p>Es Mīlu Kafiju komandai prieks Tevi satikt! Ar lielāko prieku šeit palīdzēsim Tev izvēlēties visatbilstošāko kafijas automātu tavām vajadzībām. Seko norādēm zemāk un tiksim līdz gala rezultātam kopā :)</p>
-      </div>
-      <button class="ck-btn ck-btn-primary ck-start-btn" id="ckStartBtn">Sākt izvēles ceļvedi</button>
-    </div>
-
-    <div class="ck-step" data-step="q1">
-      <div class="ck-step-label">1. jautājums no 4</div>
-      <p class="ck-question">Kādu kafiju plāno ikdienā pagatavot?</p>
-      <div class="ck-options" data-question="q1">
-        <button class="ck-option" data-value="1"><span class="ck-dot"></span><span>Tikai melnu kafiju vai espresso</span></button>
-        <button class="ck-option" data-value="2"><span class="ck-dot"></span><span>Piena dzērienu &ndash; latte, cappuccino utt.</span></button>
-        <button class="ck-option" data-value="3"><span class="ck-dot"></span><span>Visa veida dzērienus</span></button>
-      </div>
-    </div>
-
-    <div class="ck-step" data-step="q2">
-      <div class="ck-step-label">2. jautājums no 4</div>
-      <p class="ck-question">Cik daudz kafijas tasītes vidēji dienā paredzēts patērēt?</p>
-      <div class="ck-options" data-question="q2">
-        <button class="ck-option" data-value="4"><span class="ck-dot"></span><span>1&ndash;3 kafijas tasītes</span></button>
-        <button class="ck-option" data-value="5"><span class="ck-dot"></span><span>4&ndash;10 kafijas tasītes</span></button>
-        <button class="ck-option" data-value="6"><span class="ck-dot"></span><span>10&ndash;20 kafijas tasītes</span></button>
-        <button class="ck-option" data-value="7"><span class="ck-dot"></span><span>20+ kafijas tasītes</span></button>
-      </div>
-    </div>
-
-    <div class="ck-step" data-step="q3">
-      <div class="ck-step-label">3. jautājums no 4</div>
-      <p class="ck-question">Labprāt izmantotu pilnībā automātiska kafijas automāta priekšrocības vai dotu priekšroku manuālajam kafijas automātam?</p>
-      <div class="ck-options" data-question="q3">
-        <button class="ck-option" data-value="8"><span class="ck-dot"></span><span>Automātiskais kafijas automāts</span></button>
-        <button class="ck-option" data-value="9"><span class="ck-dot"></span><span>Manuālais kafijas automāts</span></button>
-      </div>
-    </div>
-
-    <div class="ck-step" data-step="q4">
-      <div class="ck-step-label">4. jautājums no 4</div>
-      <p class="ck-question">Kāds varētu būt aptuvenais budžets kafijas automāta iegādei?</p>
-      <div class="ck-options" data-question="q4">
-        <button class="ck-option" data-value="10"><span class="ck-dot"></span><span>Līdz 400 EUR</span></button>
-        <button class="ck-option" data-value="11"><span class="ck-dot"></span><span>400 &ndash; 800 EUR</span></button>
-        <button class="ck-option" data-value="12"><span class="ck-dot"></span><span>800 &ndash; 1300 EUR</span></button>
-        <button class="ck-option" data-value="13"><span class="ck-dot"></span><span>Virs 1300 EUR</span></button>
-      </div>
-    </div>
-
-    <div class="ck-step" data-step="results">
-      <div class="ck-final-note">
-        <p>Paldies par sniegto informāciju. Izvērtējot Tavus kafijas dzeršanas paradumus un atvēlēto budžetu, visatbilstošākos automātus atradīsi zemāk.</p>
-      </div>
-      <div class="ck-results-title">Tev ieteiktie kafijas automāti</div>
-      <p class="ck-results-sub" id="ckResultsSub"></p>
-      <div class="ck-result-list" id="ckResultList"></div>
-      <button class="ck-restart" id="ckRestartBtn">Sākt no jauna</button>
-    </div>
-
-    <div class="ck-nav" id="ckNav" style="display:none;">
-      <button class="ck-btn ck-btn-ghost" id="ckBackBtn">&larr; Atpakaļ</button>
-      <button class="ck-btn ck-btn-primary" id="ckNextBtn" disabled>Tālāk</button>
-    </div>
-
-  </div>
+<div class="ck-header">
+<div class="ck-eyebrow">Es Mīlu Kafiju</div>
+<h1>Kafijas automāta izvēles ceļvedis</h1>
+<p>Atbildi uz dažiem jautājumiem un mēs ieteiksim Tev piemērotākos kafijas automātus</p>
 </div>
-
-<script>
-(function(){
-  var PRODUCTS = [
-    { name:"illy Y3.3 kafijas kapsulu automāts", type:"Auto", price:115, q1:[1], q2:[4], q3:[8], q4:10, url:"https://www.esmilukafiju.lv/products/kafijas-automats-illy-y3-3-ec-melns" },
-    { name:"illy X7.1 kafijas kapsulu automāts", type:"Auto", price:219, q1:[1,2,3], q2:[4,5], q3:[8,9], q4:10, url:"https://www.esmilukafiju.lv/products/kafijas-aparats-illy-x71-melns" },
-    { name:"illy Y3.3 kafijas automāta komplekts", type:"Auto", price:199, q1:[1,2,3], q2:[4,5], q3:[8,9], q4:10, url:"https://www.esmilukafiju.lv/products/kafijas-automata-illy-y3-3-komplekts-ietaupi-40" },
-    { name:"illy X7.1 kafijas automāta komplekts", type:"Auto", price:309, q1:[1,2,3], q2:[4,5], q3:[8,9], q4:10, url:"https://www.esmilukafiju.lv/products/kafijas-automata-illy-x7-komplekts" },
-    { name:"Nespresso Essenza kafijas kapsulu automāts", type:"Auto", price:129, q1:[1], q2:[4], q3:[8], q4:10, url:"https://www.esmilukafiju.lv/products/kafijas-aparats-nespresso-essenza-mini-black" },
-    { name:"Stollar Slim SEM750 pupiņu kafijas automāts", type:"Auto", price:299, q1:[1], q2:[4,5], q3:[8], q4:10, url:"https://www.esmilukafiju.lv/products/stollar-the-slim-cafe-sem750-kafijas-automats" },
-    { name:"Stollar Slim SEM800 pupiņu kafijas automāts", type:"Auto", price:359, q1:[1,2,3], q2:[4,5], q3:[8,9], q4:10, url:"https://www.esmilukafiju.lv/products/stollar-sage-the-slim-cafe-espresso-kafijas-automats-1" },
-    { name:"Philips 2224/10 pupiņu kafijas automāts", type:"Auto", price:339, q1:[1], q2:[4,5], q3:[8], q4:10, url:"https://www.esmilukafiju.lv/products/kafijas-automats-philips-2221-40-super-automatic-espresso" },
-    { name:"Philips 4341/51 pupiņu kafijas automāts", type:"Auto", price:539, q1:[1,2,3], q2:[4,5], q3:[8,9], q4:11, url:"https://www.esmilukafiju.lv/products/kafijas-automats-philips-4341-51-super-automatic-espresso" },
-    { name:"JURA ENA 4 automātiskais pupiņu kafijas automāts", type:"Auto", price:749, q1:[1], q2:[4,5], q3:[8], q4:11, url:"https://www.esmilukafiju.lv/products/jura-kafijas-automats-ena4-melns" },
-    { name:"SAGE Barista Pro SES878 manuālais pupiņu automāts", type:"Manual", price:659, q1:[1,2,3], q2:[4,5,6], q3:[9], q4:11, url:"https://www.esmilukafiju.lv/products/kafijas-automats-sage-stollar-the-barista-pro-ses878bss" },
-    { name:"SAGE Barista Express SES876 manuālais pupiņu automāts", type:"Manual", price:799, q1:[1,2,3], q2:[4,5,6], q3:[9], q4:11, url:"https://www.esmilukafiju.lv/products/1052-sage-kafijas-aparats-barista-express-bes870" },
-    { name:"SAGE Barista Touch SES880 manuālais pupiņu automāts", type:"Manual", price:999, q1:[1,2,3], q2:[4,5,6], q3:[9], q4:12, url:"https://www.esmilukafiju.lv/products/kafijas-automats-sage-stollar-the-barista-touch-ses880" },
-    { name:"JURA E6 Piano automātiskais pupiņu automāts", type:"Auto", price:899, q1:[1,2,3], q2:[4,5,6], q3:[8], q4:12, url:"https://www.esmilukafiju.lv/products/jura-kafijas-automats-e6-dark-inox" },
-    { name:"JURA ENA8 Full Metropolitan automātiskais pupiņu automāts", type:"Auto", price:1199, q1:[1,2,3], q2:[4,5,6], q3:[8], q4:12, url:"https://www.esmilukafiju.lv/products/jura-kafijas-automats-ena-8-full-metropolitan-black" },
-    { name:"JURA E8 automātiskais pupiņu automāts", type:"Auto", price:1299, q1:[1,2,3], q2:[4,5,6,7], q3:[8], q4:12, url:"https://www.esmilukafiju.lv/products/jura-kafijas-automats-e8-dark-inox-eb" },
-    { name:"JURA J8 automātiskais pupiņu automāts", type:"Auto", price:1649, q1:[1,2,3], q2:[4,5,6,7], q3:[8], q4:13, url:"https://www.esmilukafiju.lv/products/jura-kafijas-automats-j8-piano-black-1" },
-    { name:"JURA J8 Twin automātiskais pupiņu automāts", type:"Auto", price:2299, q1:[1,2,3], q2:[4,5,6,7], q3:[8], q4:13, url:"https://www.esmilukafiju.lv/products/jura-kafijas-automats-j8-twin" },
-    { name:"JURA Z10 automātiskais pupiņu automāts", type:"Auto", price:2999, q1:[1,2,3], q2:[5,6,7], q3:[8], q4:13, url:"https://www.esmilukafiju.lv/products/jura-kafijas-automats-z10-aluminium-dark-inox-ea" },
-    { name:"SAGE Oracle BES980 manuālais pupiņu automāts", type:"Manual", price:1499, q1:[1,2,3], q2:[4,5,6,7], q3:[9], q4:13, url:"https://www.esmilukafiju.lv/products/481-sage-kafijas-aparats-oracle-bes980" },
-    { name:"SAGE Oracle Touch SES990 manuālais pupiņu automāts", type:"Manual", price:1935, q1:[1,2,3], q2:[4,5,6,7], q3:[9], q4:13, url:"https://www.esmilukafiju.lv/products/kafijas-automats-sage-stollar-oracle-touch-ses990" },
-    { name:"Kalerm Office PRO automātiskais pupiņu automāts", type:"Auto", price:2541, q1:[1,2,3], q2:[5,6,7], q3:[8], q4:13, url:"https://www.esmilukafiju.lv/products/kalerm-office-pro-kafijas-automats-k95l" },
-    { name:"Kalerm Model X automātiskais pupiņu automāts", type:"Auto", price:4719, q1:[1,2,3], q2:[5,6,7], q3:[8], q4:13, url:"https://www.esmilukafiju.lv/products/kalerm-model-x-kafijas-automats-x460" }
-  ];
-
-  var BUDGET_TIERS = [10,11,12,13];
-
-  var steps = ["intro","q1","q2","q3","q4","results"];
-  var current = 0;
-  var answers = { q1:null, q2:null, q3:null, q4:null };
-
-  var stepEls = {};
-  document.querySelectorAll(".ck-step").forEach(function(el){
-    stepEls[el.getAttribute("data-step")] = el;
-  });
-
-  var progressBar = document.getElementById("ckProgressBar");
-  var nav = document.getElementById("ckNav");
-  var backBtn = document.getElementById("ckBackBtn");
-  var nextBtn = document.getElementById("ckNextBtn");
-  var startBtn = document.getElementById("ckStartBtn");
-  var restartBtn = document.getElementById("ckRestartBtn");
-
-  function questionIndexOf(step){
-    return ["q1","q2","q3","q4"].indexOf(step);
-  }
-
-  function render(){
-    steps.forEach(function(s){ stepEls[s].classList.remove("active"); });
-    var stepName = steps[current];
-    stepEls[stepName].classList.add("active");
-
-    var qIdx = questionIndexOf(stepName);
-    if(qIdx === -1){
-      nav.style.display = "none";
-    } else {
-      nav.style.display = "flex";
-      progressBar.style.width = (((qIdx) / 4) * 100) + "%";
-      backBtn.disabled = false;
-      nextBtn.disabled = !answers[stepName];
-      nextBtn.textContent = (stepName === "q4") ? "Skatīt rezultātus" : "Tālāk";
-    }
-
-    if(stepName === "results"){
-      progressBar.style.width = "100%";
-      showResults();
-    }
-  }
-
-  document.querySelectorAll(".ck-options").forEach(function(group){
-    var qKey = group.getAttribute("data-question");
-    group.querySelectorAll(".ck-option").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        group.querySelectorAll(".ck-option").forEach(function(b){ b.classList.remove("selected"); });
-        btn.classList.add("selected");
-        answers[qKey] = parseInt(btn.getAttribute("data-value"), 10);
-        nextBtn.disabled = false;
-      });
-    });
-  });
-
-  startBtn.addEventListener("click", function(){
-    current = 1;
-    render();
-  });
-
-  nextBtn.addEventListener("click", function(){
-    if(current < steps.length - 1){
-      current++;
-      render();
-    }
-  });
-
-  backBtn.addEventListener("click", function(){
-    if(current > 0){
-      current--;
-      render();
-    }
-  });
-
-  restartBtn.addEventListener("click", function(){
-    answers = { q1:null, q2:null, q3:null, q4:null };
-    document.querySelectorAll(".ck-option.selected").forEach(function(b){ b.classList.remove("selected"); });
-    current = 0;
-    render();
-  });
-
-  function scoreProduct(p){
-    var q1ok = p.q1.indexOf(answers.q1) !== -1;
-    var q2ok = p.q2.indexOf(answers.q2) !== -1;
-    var q3ok = p.q3.indexOf(answers.q3) !== -1;
-
-    var userTierIdx = BUDGET_TIERS.indexOf(answers.q4);
-    var prodTierIdx = BUDGET_TIERS.indexOf(p.q4);
-    var affordable = prodTierIdx <= userTierIdx;
-    var exactTier = prodTierIdx === userTierIdx;
-
-    if(!affordable) return null;
-
-    var score = (q1ok?1:0) + (q2ok?1:0) + (q3ok?1:0) + (exactTier?1:0);
-    return { product:p, score:score, exactTier:exactTier };
-  }
-
-  function showResults(){
-    var scored = PRODUCTS.map(scoreProduct).filter(function(r){ return r !== null; });
-
-    scored.sort(function(a,b){
-      if(b.score !== a.score) return b.score - a.score;
-      if(b.exactTier !== a.exactTier) return (b.exactTier?1:0) - (a.exactTier?1:0);
-      return a.product.price - b.product.price;
-    });
-
-    var top = scored.slice(0, 4);
-    var listEl = document.getElementById("ckResultList");
-    var subEl = document.getElementById("ckResultsSub");
-    listEl.innerHTML = "";
-
-    if(top.length === 0){
-      subEl.textContent = "";
-      listEl.innerHTML = '<div class="ck-empty">Diemžēl neizdevās atrast piemērotu automātu &ndash; sazinies ar mums, un palīdzēsim izvēlēties individuāli!</div>';
-      return;
-    }
-
-    var bestScore = top[0].score;
-    subEl.textContent = "Balstoties uz Tavām atbildēm, šie automāti atbilst vislabāk:";
-
-    top.forEach(function(r){
-      var p = r.product;
-      var isBest = r.score === bestScore && bestScore >= 3;
-      var div = document.createElement("div");
-      div.className = "ck-result" + (isBest ? " best" : "");
-      div.innerHTML =
-        (isBest ? '<span class="ck-badge">Labākā atbilstība</span>' : "") +
-        '<div class="ck-result-main">' +
-          '<p class="ck-result-name">' + p.name + '</p>' +
-          '<div class="ck-result-tags">' +
-            '<span class="ck-tag">' + (p.type === "Auto" ? "Automātiskais" : "Manuālais") + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ck-result-price">' + p.price + ' &euro;</div>' +
-        '<a class="ck-result-link" href="' + p.url + '" target="_blank" rel="noopener">Skatīt produktu</a>';
-      listEl.appendChild(div);
-    });
-  }
-
-  render();
-})();
-</script>
-
-</body>
-</html>
+<div class="ck-progress">
+<div class="ck-progress-bar" id="ckProgressBar"></div>
+</div>
+<div class="ck-card">
+<div class="ck-step active">
+<div class="ck-intro">
+<p>Es Mīlu Kafiju komandai prieks Tevi satikt! Ar lielāko prieku šeit palīdzēsim Tev izvēlēties visatbilstošāko kafijas automātu tavām vajadzībām. Seko norādēm zemāk un tiksim līdz gala rezultātam kopā :)</p>
+</div>
+<button class="ck-btn ck-btn-primary ck-start-btn" id="ckStartBtn">Sākt izvēles ceļvedi</button></div>
+<div class="ck-step">
+<div class="ck-step-label">1. jautājums no 4</div>
+<p class="ck-question">Kādu kafiju plāno ikdienā pagatavot?</p>
+<div class="ck-options"><button class="ck-option"><span class="ck-dot"></span><span>Tikai melnu kafiju vai espresso</span></button> <button class="ck-option"><span class="ck-dot"></span><span>Piena dzērienu – latte, cappuccino utt.</span></button> <button class="ck-option"><span class="ck-dot"></span><span>Visa veida dzērienus</span></button></div>
+</div>
+<div class="ck-step">
+<div class="ck-step-label">2. jautājums no 4</div>
+<p class="ck-question">Cik daudz kafijas tasītes vidēji dienā paredzēts patērēt?</p>
+<div class="ck-options"><button class="ck-option"><span class="ck-dot"></span><span>1–3 kafijas tasītes</span></button> <button class="ck-option"><span class="ck-dot"></span><span>4–10 kafijas tasītes</span></button> <button class="ck-option"><span class="ck-dot"></span><span>10–20 kafijas tasītes</span></button> <button class="ck-option"><span class="ck-dot"></span><span>20+ kafijas tasītes</span></button></div>
+</div>
+<div class="ck-step">
+<div class="ck-step-label">3. jautājums no 4</div>
+<p class="ck-question">Labprāt izmantotu pilnībā automātiska kafijas automāta priekšrocības vai dotu priekšroku manuālajam kafijas automātam?</p>
+<div class="ck-options"><button class="ck-option"><span class="ck-dot"></span><span>Automātiskais kafijas automāts</span></button> <button class="ck-option"><span class="ck-dot"></span><span>Manuālais kafijas automāts</span></button></div>
+</div>
+<div class="ck-step">
+<div class="ck-step-label">4. jautājums no 4</div>
+<p class="ck-question">Kāds varētu būt aptuvenais budžets kafijas automāta iegādei?</p>
+<div class="ck-options"><button class="ck-option"><span class="ck-dot"></span><span>Līdz 400 EUR</span></button> <button class="ck-option"><span class="ck-dot"></span><span>400 – 800 EUR</span></button> <button class="ck-option"><span class="ck-dot"></span><span>800 – 1300 EUR</span></button> <button class="ck-option"><span class="ck-dot"></span><span>Virs 1300 EUR</span></button></div>
+</div>
+<div class="ck-step">
+<div class="ck-final-note">
+<p>Paldies par sniegto informāciju. Izvērtējot Tavus kafijas dzeršanas paradumus un atvēlēto budžetu, visatbilstošākos automātus atradīsi zemāk.</p>
+</div>
+<div class="ck-results-title">Tev ieteiktie kafijas automāti</div>
+<p class="ck-results-sub" id="ckResultsSub"></p>
+<div class="ck-result-list" id="ckResultList"></div>
+<button class="ck-restart" id="ckRestartBtn">Sākt no jauna</button></div>
+<div class="ck-nav" id="ckNav" style="display: none;"><button class="ck-btn ck-btn-ghost" id="ckBackBtn">← Atpakaļ</button> <button class="ck-btn ck-btn-primary" id="ckNextBtn" disabled="disabled">Tālāk</button></div>
+</div>
+</div>
+</div>
+<p>&nbsp;</p>
